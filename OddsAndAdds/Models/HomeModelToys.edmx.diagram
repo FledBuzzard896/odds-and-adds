@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="75f3a20b072f431795c813fe96459754" Name="Diagram1">
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Addresses" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Dealers" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Manufacturers" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.OrderDetails" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Orders" Width="1.5" PointX="3" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.ProductCategories" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Roles" Width="1.5" PointX="1.5" PointY="22.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Statuses" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Streets" Width="1.5" PointX="1.5" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="HomeUP02_ToysDBModel.Users" Width="1.5" PointX="0.75" PointY="18.75" IsExpanded="true" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Addresses_Streets" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Orders_Addresses" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Products_Dealers" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_OrderDetails_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_OrderDetails_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Orders_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="HomeUP02_ToysDBModel.FK_Toys_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

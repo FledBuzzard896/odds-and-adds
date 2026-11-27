@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OddsAndAdds.Dialogs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,17 @@ namespace OddsAndAdds
         public MainWindow()
         {
             InitializeComponent();
+            Loaded += PageLoaded;
+        }
+
+        private void PageLoaded(object sender, RoutedEventArgs e) 
+        {
+            BicyclesOrToysChoiceDialog dialog = new BicyclesOrToysChoiceDialog() 
+            {
+                Owner = Application.Current.MainWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            dialog.ShowDialog();
         }
     }
 }
