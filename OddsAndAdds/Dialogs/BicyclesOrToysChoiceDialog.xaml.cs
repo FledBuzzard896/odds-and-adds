@@ -28,6 +28,7 @@ namespace OddsAndAdds.Dialogs
 
         private void BicyclesBtn_Click(object sender, RoutedEventArgs e)
         {
+            Core.isToysMarket = false;
             _canClose = true;
             DialogResult = true;
         }

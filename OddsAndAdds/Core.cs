@@ -9,10 +9,33 @@ namespace OddsAndAdds
 {
     internal class Core
     {
-        public static bool isToysMarket = false;
+        private static bool _isToysMarket = false;
+        public static bool isToysMarket
+        {
+            get => _isToysMarket;
+            set
+            {
+                if (_isToysMarket != value)
+                {
+                    _isToysMarket = value;
+                    SwitchContext();
+                }
+            }
+        }
         public static Users CurrentUser = null;
 
-        public static HomeUP02_BicyclesDBEntities HomeBicyclesContext = new HomeUP02_BicyclesDBEntities();
-        public static HomeUP02_ToysDBEntities HomeToysContext = new HomeUP02_ToysDBEntities();
+        public static HomeUP02_BicyclesDBEntities Context { get; private set; }
+            = new HomeUP02_BicyclesDBEntities("name=HomeUP02_BicyclesDBEntities");
+
+        private static void SwitchContext()
+        {
+            Context?.Dispose(); // Закрываем предыдущее подключение
+
+            string connectionName = isToysMarket
+                ? "name=HomeUP02_ToysDBEntities"
+                : "name=HomeUP02_BicyclesDBEntities";
+
+            Context = new HomeUP02_BicyclesDBEntities(connectionName);
+        }
     }
 }

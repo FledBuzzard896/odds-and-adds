@@ -1,4 +1,5 @@
-﻿using OddsAndAdds.Models;
+﻿using OddsAndAdds.Dialogs;
+using OddsAndAdds.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,10 +29,7 @@ namespace OddsAndAdds.Pages
 
         private void EntryBtn_Click(object sender, RoutedEventArgs e)
         {
-            Users User = null;
-
-            if (Core.isToysMarket) User = Core.HomeToysContext.Users.FirstOrDefault(x => x.Login.ToLower() == LoginTBox.Text.ToLower().Trim());
-            else User = Core.HomeBicyclesContext.Users.FirstOrDefault(x => x.Login.ToLower() == LoginTBox.Text.ToLower().Trim());
+            Users User = Core.Context.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim());
 
             if (User == null || User.Password != PasswordBox.Password.Trim())
             {
@@ -41,12 +39,27 @@ namespace OddsAndAdds.Pages
 
             Core.CurrentUser = User;
 
-            //NavigationService.Navigate();
+            NavigationService.Navigate(new MarketPage());
+        }
+
+        private void EntryGuestBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new MarketPage());
         }
 
         private void RegBtn_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationService.Navigate();
+            RegistrationDialog dialog = new RegistrationDialog() 
+            {
+                Owner = Application.Current.MainWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            dialog.ShowDialog();
+
+            if (dialog.DialogResult == true) 
+            {
+                NavigationService.Navigate(new MarketPage());
+            }
         }
     }
 }   
