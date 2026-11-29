@@ -71,6 +71,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Dialogs\BuyProductDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Dialogs\RegistrationDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -87,6 +91,9 @@
     <Compile Include="Core.cs" />
     <Compile Include="Dialogs\BicyclesOrToysChoiceDialog.xaml.cs">
       <DependentUpon>BicyclesOrToysChoiceDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\BuyProductDialog.xaml.cs">
+      <DependentUpon>BuyProductDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Dialogs\RegistrationDialog.xaml.cs">
       <DependentUpon>RegistrationDialog.xaml</DependentUpon>
@@ -177,6 +184,7 @@
     <Compile Include="Pages\MarketPage.xaml.cs">
       <DependentUpon>MarketPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ProductsExtension.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -217,10 +225,36 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Folder Include="Images\" />
-  </ItemGroup>
-  <ItemGroup>
+    <Resource Include="Images\BicyclesImages\1.JPG" />
+    <Resource Include="Images\BicyclesImages\10.JPG" />
+    <Resource Include="Images\BicyclesImages\2.JPG" />
+    <Resource Include="Images\BicyclesImages\3.JPG" />
+    <Resource Include="Images\BicyclesImages\4.JPG" />
+    <Resource Include="Images\BicyclesImages\5.JPG" />
+    <Resource Include="Images\BicyclesImages\6.JPG" />
+    <Resource Include="Images\BicyclesImages\7.JPG" />
+    <Resource Include="Images\BicyclesImages\8.JPG" />
+    <Resource Include="Images\BicyclesImages\9.JPG" />
+    <Resource Include="Images\BicyclesImages\icon.ico" />
+    <Resource Include="Images\BicyclesImages\icon.jpg" />
+    <Resource Include="Images\BicyclesImages\icon.png" />
+    <Resource Include="Images\BicyclesImages\picture.png" />
+    <Resource Include="Images\ToysImages\1.JPG" />
+    <Resource Include="Images\ToysImages\10.JPG" />
+    <Resource Include="Images\ToysImages\2.JPG" />
+    <Resource Include="Images\ToysImages\3.JPG" />
+    <Resource Include="Images\ToysImages\4.JPG" />
+    <Resource Include="Images\ToysImages\5.JPG" />
+    <Resource Include="Images\ToysImages\6.JPG" />
+    <Resource Include="Images\ToysImages\7.JPG" />
+    <Resource Include="Images\ToysImages\8.JPG" />
+    <Resource Include="Images\ToysImages\9.JPG" />
+    <Resource Include="Images\ToysImages\icon.ico" />
+    <Resource Include="Images\ToysImages\icon.jpg" />
+    <Resource Include="Images\ToysImages\icon.png" />
+    <Resource Include="Images\ToysImages\picture.png" />
     <Content Include="Models\HomeModelBicycles.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>HomeModelBicycles.Context.cs</LastGenOutput>
