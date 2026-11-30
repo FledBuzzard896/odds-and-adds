@@ -11,7 +11,7 @@ namespace OddsAndAdds.Pages
 {
     public partial class MarketPage : Page
     {
-        private List<Products> _allProducts = Core.Context.Products.ToList();
+        private List<Products> _allProducts = Core.ContextKIP.Products.ToList();
 
         public MarketPage()
         {
@@ -121,17 +121,23 @@ namespace OddsAndAdds.Pages
         private void PageLoaded(object sender, RoutedEventArgs e)
         {
             if (Core.CurrentUser is null)
-                FullNameTBlock.Text = "Гость";
-            else
-                FullNameTBlock.Text = $"{Core.CurrentUser.Roles.Name}: {Core.CurrentUser.FullName}";
-
-            if (Core.CurrentUser.RoleID == 3) 
             {
+                FullNameTBlock.Text = "Гость";
                 SortingAndFilters.Visibility = Visibility.Collapsed;
             }
-            if (Core.CurrentUser.RoleID == 2) 
+            else 
             {
-                CheckOrders.Visibility = Visibility.Hidden;
+                FullNameTBlock.Text = $"{Core.CurrentUser.Roles.Name}: {Core.CurrentUser.FullName}";
+
+                if (Core.CurrentUser.RoleID == 3)
+                {
+                    SortingAndFilters.Visibility = Visibility.Collapsed;
+                }
+
+                if (Core.CurrentUser.RoleID <= 2)
+                {
+                    CheckOrders.Visibility = Visibility.Visible;
+                }
             }
 
             // 1. Заполнение сортировки
@@ -152,17 +158,17 @@ namespace OddsAndAdds.Pages
             PriceSortBox.SelectedIndex = 0;
 
             // 2. Заполнение фильтров
-            var dealers = Core.Context.Dealers.ToList();
+            var dealers = Core.ContextKIP.Dealers.ToList();
             dealers.Insert(0, new Dealers { Name = "Все поставщики" });
             DealerFilterBox.ItemsSource = dealers;
             DealerFilterBox.SelectedIndex = 0;
 
-            var manufacturers = Core.Context.Manufacturers.ToList();
+            var manufacturers = Core.ContextKIP.Manufacturers.ToList();
             manufacturers.Insert(0, new Manufacturers { Name = "Все производители" });
             ManufacturerFilterBox.ItemsSource = manufacturers;
             ManufacturerFilterBox.SelectedIndex = 0;
 
-            var categories = Core.Context.ProductCategories.ToList();
+            var categories = Core.ContextKIP.ProductCategories.ToList();
             categories.Insert(0, new ProductCategories { Name = "Все категории" });
             CategoryFilterBox.ItemsSource = categories;
             CategoryFilterBox.SelectedIndex = 0;

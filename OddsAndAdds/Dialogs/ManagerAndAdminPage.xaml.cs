@@ -34,9 +34,12 @@ namespace OddsAndAdds.Dialogs
                 return;
             }
 
-            if (OrdersGrid.SelectedItem is Orders selectedOrder)
+            if (OrdersGrid.SelectedItem != null)
             {
-                EditOrderDialog dialog = new EditOrderDialog(selectedOrder) 
+                dynamic selectedItem = OrdersGrid.SelectedItem;
+                Orders selectedOrder = selectedItem.OrderObject;
+
+                EditOrderDialog dialog = new EditOrderDialog(selectedOrder)
                 {
                     Owner = Application.Current.MainWindow,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner
@@ -47,7 +50,7 @@ namespace OddsAndAdds.Dialogs
 
         private void PageLoaded(object sender, RoutedEventArgs e) 
         {
-            OrdersGrid.ItemsSource = Core.Context.Orders
+            OrdersGrid.ItemsSource = Core.ContextKIP.Orders
                 .ToList()
                 .Select(x => new
                 {

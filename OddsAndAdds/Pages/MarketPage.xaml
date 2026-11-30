@@ -34,7 +34,7 @@
             <ComboBox x:Name="ManufacturerFilterBox" DisplayMemberPath="Name" Margin="0,0,0,3" SelectionChanged="FilterOrSort_SelectionChanged"/>
             <ComboBox x:Name="CategoryFilterBox" DisplayMemberPath="Name" Margin="0,0,0,3" SelectionChanged="FilterOrSort_SelectionChanged"/>
 
-            <Button x:Name="CheckOrders" Content="Заказы" Height="25" Margin="0,15,0,0" Visibility="Collapsed" Click="CheckOrders_Click"/>
+            <Button x:Name="CheckOrders" Content="Заказы" Height="25" Margin="0,15,0,0" Visibility="Hidden" Click="CheckOrders_Click"/>
         </StackPanel>
 
         <ListBox x:Name="ProductsListBox" 

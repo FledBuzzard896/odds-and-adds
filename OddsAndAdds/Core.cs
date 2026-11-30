@@ -19,6 +19,7 @@ namespace OddsAndAdds
                 {
                     _isToysMarket = value;
                     SwitchContext();
+                    SwitchContextKip();
                 }
             }
         }
@@ -26,6 +27,9 @@ namespace OddsAndAdds
 
         public static HomeUP02_BicyclesDBEntities Context { get; private set; }
             = new HomeUP02_BicyclesDBEntities("name=HomeUP02_BicyclesDBEntities");
+
+        public static KipUP02_BicyclesDBEntities ContextKIP { get; private set; }
+            = new KipUP02_BicyclesDBEntities("name=KipUP02_BicyclesDBEntities");
 
         private static void SwitchContext()
         {
@@ -36,6 +40,17 @@ namespace OddsAndAdds
                 : "name=HomeUP02_BicyclesDBEntities";
 
             Context = new HomeUP02_BicyclesDBEntities(connectionName);
+        }
+
+        private static void SwitchContextKip()
+        {
+            ContextKIP?.Dispose(); 
+
+            string connectionName = isToysMarket
+                ? "name=KipUP02_ToysDBEntities"
+                : "name=KipUP02_BicyclesDBEntities";
+
+            ContextKIP = new KipUP02_BicyclesDBEntities(connectionName);
         }
     }
 }

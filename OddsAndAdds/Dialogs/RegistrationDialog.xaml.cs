@@ -36,7 +36,7 @@ namespace OddsAndAdds.Dialogs
                 return;
             }
 
-            if (!(Core.Context.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim()) is null)) 
+            if (!(Core.ContextKIP.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim()) is null)) 
             {
                 MessageBox.Show(Application.Current.MainWindow, "Пользователь с таким Login уже существует", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -50,15 +50,15 @@ namespace OddsAndAdds.Dialogs
 
             Users NewUser = new Users 
             {
-                ID = Core.Context.Users.Select(x => x.ID).Max(),
+                ID = Core.ContextKIP.Users.Select(x => x.ID).Max(),
                 RoleID = 3,
                 FullName = FullNameTBox.Text.Trim(),
                 Login = LoginTBox.Text.Trim(),
                 Password = FirstPasswordBox.Password.Trim(),
             };
 
-            Core.Context.Users.Add(NewUser);
-            Core.Context.SaveChanges();
+            Core.ContextKIP.Users.Add(NewUser);
+            Core.ContextKIP.SaveChanges();
 
             Core.CurrentUser = NewUser;
 

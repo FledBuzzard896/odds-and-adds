@@ -127,10 +127,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Models\Addresses.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Dealers.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\HomeModelBicycles.Context.cs">
       <AutoGen>True</AutoGen>
@@ -162,35 +162,65 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>HomeModelToys.edmx</DependentUpon>
     </Compile>
+    <Compile Include="Models\KipModelBicycles.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelBicycles.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KipModelBicycles.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelBicycles.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KipModelBicycles.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelBicycles.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KipModelToys.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelToys.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KipModelToys.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\KipModelToys.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>KipModelToys.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Models\Manufacturers.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderDetails.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Orders.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\ProductCategories.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Products.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Roles.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Statuses.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Streets.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagrams.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelBicycles.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Users.cs">
-      <DependentUpon>HomeModelToys.tt</DependentUpon>
+      <DependentUpon>KipModelToys.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\AuthPage.xaml.cs">
       <DependentUpon>AuthPage.xaml</DependentUpon>
@@ -230,6 +260,20 @@
     <None Include="Models\HomeModelToys.edmx.diagram">
       <DependentUpon>HomeModelToys.edmx</DependentUpon>
     </None>
+    <EntityDeploy Include="Models\KipModelBicycles.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>KipModelBicycles.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\KipModelBicycles.edmx.diagram">
+      <DependentUpon>KipModelBicycles.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="Models\KipModelToys.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>KipModelToys.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Models\KipModelToys.edmx.diagram">
+      <DependentUpon>KipModelToys.edmx</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -241,6 +285,26 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="Models\KipModelBicycles.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KipModelBicycles.edmx</DependentUpon>
+      <LastGenOutput>KipModelBicycles.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\KipModelBicycles.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KipModelBicycles.edmx</DependentUpon>
+      <LastGenOutput>KipModelBicycles.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\KipModelToys.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KipModelToys.edmx</DependentUpon>
+      <LastGenOutput>KipModelToys.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\KipModelToys.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>KipModelToys.edmx</DependentUpon>
+      <LastGenOutput>KipModelToys.cs</LastGenOutput>
+    </Content>
     <Resource Include="Images\BicyclesImages\1.JPG" />
     <Resource Include="Images\BicyclesImages\10.JPG" />
     <Resource Include="Images\BicyclesImages\2.JPG" />

@@ -29,7 +29,7 @@ namespace OddsAndAdds.Pages
 
         private void EntryBtn_Click(object sender, RoutedEventArgs e)
         {
-            Users User = Core.Context.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim());
+            Users User = Core.ContextKIP.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim());
 
             if (User == null || User.Password != PasswordBox.Password.Trim())
             {
