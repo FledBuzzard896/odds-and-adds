@@ -75,6 +75,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Dialogs\EditOrderDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Dialogs\ManagerAndAdminPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Dialogs\RegistrationDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -94,6 +102,12 @@
     </Compile>
     <Compile Include="Dialogs\BuyProductDialog.xaml.cs">
       <DependentUpon>BuyProductDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\EditOrderDialog.xaml.cs">
+      <DependentUpon>EditOrderDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\ManagerAndAdminPage.xaml.cs">
+      <DependentUpon>ManagerAndAdminPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Dialogs\RegistrationDialog.xaml.cs">
       <DependentUpon>RegistrationDialog.xaml</DependentUpon>

@@ -110,7 +110,12 @@ namespace OddsAndAdds.Pages
 
         private void CheckOrders_Click(object sender, RoutedEventArgs e)
         {
-            // Навигация на диалог с заказами
+            ManagerAndAdminPage dialog = new ManagerAndAdminPage()
+            {
+                Owner = Application.Current.MainWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            dialog.ShowDialog();
         }
 
         private void PageLoaded(object sender, RoutedEventArgs e)
