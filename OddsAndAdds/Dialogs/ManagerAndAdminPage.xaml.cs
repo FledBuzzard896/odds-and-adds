@@ -50,7 +50,7 @@ namespace OddsAndAdds.Dialogs
 
         private void PageLoaded(object sender, RoutedEventArgs e) 
         {
-            OrdersGrid.ItemsSource = Core.ContextKIP.Orders
+            OrdersGrid.ItemsSource = Core.Context.Orders
                 .ToList()
                 .Select(x => new
                 {

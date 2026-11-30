@@ -11,7 +11,7 @@ namespace OddsAndAdds.Pages
 {
     public partial class MarketPage : Page
     {
-        private List<Products> _allProducts = Core.ContextKIP.Products.ToList();
+        private List<Products> _allProducts = Core.Context.Products.ToList();
 
         public MarketPage()
         {
@@ -19,21 +19,23 @@ namespace OddsAndAdds.Pages
             Loaded += PageLoaded;
         }
 
+
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
             Core.CurrentUser = null;
             NavigationService.GoBack();
         }
 
+
         private void SearchTBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateProducts();
         }
-
         private void FilterOrSort_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateProducts();
         }
+
 
         private void UpdateProducts()
         {
@@ -76,6 +78,7 @@ namespace OddsAndAdds.Pages
             ProductsListBox.ItemsSource = currentList.ToList();
         }
 
+
         private void ProductsListBox_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (ProductsListBox.SelectedItem is Products selectedProduct)
@@ -108,6 +111,7 @@ namespace OddsAndAdds.Pages
             }
         }
 
+
         private void CheckOrders_Click(object sender, RoutedEventArgs e)
         {
             ManagerAndAdminPage dialog = new ManagerAndAdminPage()
@@ -118,12 +122,102 @@ namespace OddsAndAdds.Pages
             dialog.ShowDialog();
         }
 
+
+        private void DeleteProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductsListBox.SelectedItem is Products selectedProduct)
+            {
+                // Спрашиваем подтверждение
+                var result = MessageBox.Show($"Удалить товар \"{selectedProduct.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        Core.Context.Products.Remove(selectedProduct);
+                        Core.Context.SaveChanges();
+
+                        // Обновляем список на экране
+                        _allProducts.Remove(selectedProduct);
+                        UpdateProducts();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Ошибка при удалении: " + ex.Message, "Да-даа", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выбери товар в списке (кликни по нему один раз), чтобы удалить.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+        private void CreateProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            // Тут должен открываться диалог создания (например, new ProductEditWindow(null).ShowDialog();)
+            // Пример простого добавления прямо из кода (без окна):
+
+            try
+            {
+                var newProduct = new Products
+                {
+                    Name = "Новый товар",
+                    Price = 1000,
+                    Discount = 0,
+                    Count = 10,
+                    CategoryID = 1, // Укажи существующие ID из БД
+                    ManufacturerID = 1,
+                    DealerID = 1,
+                    Description = "Описание",
+                    Unit = "шт."
+                };
+
+                Core.Context.Products.Add(newProduct);
+                Core.Context.SaveChanges();
+
+                _allProducts.Add(newProduct);
+                UpdateProducts();
+                MessageBox.Show("Товар добавлен (тестовый)");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message);
+            }
+        }
+        private void EditProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (ProductsListBox.SelectedItem is Products selectedProduct)
+            {
+                // Тут должен открываться диалог редактирования с передачей товара
+                // new ProductEditWindow(selectedProduct).ShowDialog();
+
+                // Пример изменения прямо в коде:
+                selectedProduct.Price += 100; // Просто меняем цену для теста
+
+                try
+                {
+                    Core.Context.SaveChanges(); // Сохраняем изменения в БД
+                    UpdateProducts();
+                    MessageBox.Show("Цена изменена на +100 (тестовое изменение)");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка: " + ex.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Выбери товар для редактирования.", "Внимание");
+            }
+        }
+
         private void PageLoaded(object sender, RoutedEventArgs e)
         {
             if (Core.CurrentUser is null)
             {
                 FullNameTBlock.Text = "Гость";
                 SortingAndFilters.Visibility = Visibility.Collapsed;
+                AdminControls.Visibility = Visibility.Collapsed;    
             }
             else 
             {
@@ -137,6 +231,15 @@ namespace OddsAndAdds.Pages
                 if (Core.CurrentUser.RoleID <= 2)
                 {
                     CheckOrders.Visibility = Visibility.Visible;
+                }
+
+                if (Core.CurrentUser.RoleID == 1)
+                {
+                    AdminControls.Visibility = Visibility.Visible;
+                }
+                else
+                {
+                    AdminControls.Visibility = Visibility.Collapsed;
                 }
             }
 
@@ -158,17 +261,17 @@ namespace OddsAndAdds.Pages
             PriceSortBox.SelectedIndex = 0;
 
             // 2. Заполнение фильтров
-            var dealers = Core.ContextKIP.Dealers.ToList();
+            var dealers = Core.Context.Dealers.ToList();
             dealers.Insert(0, new Dealers { Name = "Все поставщики" });
             DealerFilterBox.ItemsSource = dealers;
             DealerFilterBox.SelectedIndex = 0;
 
-            var manufacturers = Core.ContextKIP.Manufacturers.ToList();
+            var manufacturers = Core.Context.Manufacturers.ToList();
             manufacturers.Insert(0, new Manufacturers { Name = "Все производители" });
             ManufacturerFilterBox.ItemsSource = manufacturers;
             ManufacturerFilterBox.SelectedIndex = 0;
 
-            var categories = Core.ContextKIP.ProductCategories.ToList();
+            var categories = Core.Context.ProductCategories.ToList();
             categories.Insert(0, new ProductCategories { Name = "Все категории" });
             CategoryFilterBox.ItemsSource = categories;
             CategoryFilterBox.SelectedIndex = 0;

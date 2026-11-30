@@ -73,28 +73,28 @@ namespace OddsAndAdds.Dialogs
 
             var NewOrder = new Orders
             {
-                ID = Core.ContextKIP.Orders.Max(x => x.ID) + 1,
+                ID = Core.Context.Orders.Max(x => x.ID) + 1,
                 OrderDate = DateTime.Now,
                 DeliveryDate = (DateTime)DeliveryDatePicker.SelectedDate,
                 PvzAddressID = SelectedPvzID,
                 ClientID = Core.CurrentUser.ID,
-                AccessCode = Core.ContextKIP.Orders.Max(x => x.AccessCode) + 1,
+                AccessCode = Core.Context.Orders.Max(x => x.AccessCode) + 1,
                 StatusID = 2
             };
-            Core.ContextKIP.Orders.Add(NewOrder);
+            Core.Context.Orders.Add(NewOrder);
 
             var NewOrderDetails = new OrderDetails 
             {
-                ID = Core.ContextKIP.OrderDetails.Max(x => x.ID) + 1,
+                ID = Core.Context.OrderDetails.Max(x => x.ID) + 1,
                 OrderID = NewOrder.ID,
                 ProductID = _currentItem.ID,
                 Count = _currentCountOfItem
             };
-            Core.ContextKIP.OrderDetails.Add(NewOrderDetails);
+            Core.Context.OrderDetails.Add(NewOrderDetails);
 
             _currentItem.Count -= _currentCountOfItem;
 
-            Core.ContextKIP.SaveChanges();
+            Core.Context.SaveChanges();
 
             this.DialogResult = true;
         }
@@ -104,7 +104,7 @@ namespace OddsAndAdds.Dialogs
         {
             MainStackPanel.DataContext = _currentItem;
 
-            var LstOfAddresses = Core.ContextKIP.Addresses
+            var LstOfAddresses = Core.Context.Addresses
                 .ToList()
                 .Select(x => new
                 {

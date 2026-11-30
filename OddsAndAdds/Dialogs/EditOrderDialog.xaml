@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:OddsAndAdds.Dialogs"
         mc:Ignorable="d"
-        Title="EditOrderDialog" Height="450" Width="400">
+        Title="EditOrderDialog" 
+        WindowStartupLocation="CenterOwner"
+        Height="450" Width="400">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -15,7 +17,7 @@
         <TextBlock Margin="15" Text="Редактирование / Cоздание заказа" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
 
         <StackPanel Grid.Row="1" Orientation="Vertical" Margin="15,0,15,15">
-            <TextBlock Text="Артикул заказа:" FontSize="14" Margin="0,0,0,5"/>
+            <TextBlock Text="Артикул заказа: (второй ID = ID нового заказа)" FontSize="14" Margin="0,0,0,5"/>
             <ComboBox x:Name="OrderIdComboBox" FontSize="14" Margin="0,0,0,5"/>
             <TextBlock Text="Статус заказа:" FontSize="14" Margin="0,0,0,5"/>
             <ComboBox x:Name="StatusComboBox" DisplayMemberPath="Name" FontSize="14" Margin="0,0,0,5"/>
