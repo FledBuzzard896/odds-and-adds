@@ -3,6 +3,7 @@ using OddsAndAdds.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
@@ -127,88 +128,76 @@ namespace OddsAndAdds.Pages
         {
             if (ProductsListBox.SelectedItem is Products selectedProduct)
             {
-                // Спрашиваем подтверждение
-                var result = MessageBox.Show($"Удалить товар \"{selectedProduct.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                bool isUsedInOrders = Core.Context.OrderDetails.Any(od => od.ProductID == selectedProduct.ID);
+                if (isUsedInOrders)
+                {
+                    MessageBox.Show(Application.Current.MainWindow,
+                        $"Товар \"{selectedProduct.Name}\" нельзя удалить, так как он присутствует в оформленных заказах.",
+                        "Удаление невозможно",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
+
+                //var relatedDetails = Core.Context.OrderDetails
+                //    .Where(od => od.ProductID == selectedProduct.ID)
+                //    .ToList();
+
+                //Core.Context.OrderDetails.RemoveRange(relatedDetails);
+                //Core.Context.Products.Remove(selectedProduct);
+                //Core.Context.SaveChanges();
+
+                var result = MessageBox.Show(Application.Current.MainWindow, $"Удалить товар \"{selectedProduct.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    try
-                    {
-                        Core.Context.Products.Remove(selectedProduct);
-                        Core.Context.SaveChanges();
 
-                        // Обновляем список на экране
-                        _allProducts.Remove(selectedProduct);
-                        UpdateProducts();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Ошибка при удалении: " + ex.Message, "Да-даа", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
+                    Core.Context.Products.Remove(selectedProduct);
+                    Core.Context.SaveChanges();
+
+                    _allProducts.Remove(selectedProduct);
+                    UpdateProducts();
                 }
             }
             else
             {
-                MessageBox.Show("Выбери товар в списке (кликни по нему один раз), чтобы удалить.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Application.Current.MainWindow, "Выбери товар в списке (кликни по нему один раз), чтобы удалить.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
         private void CreateProductBtn_Click(object sender, RoutedEventArgs e)
         {
-            // Тут должен открываться диалог создания (например, new ProductEditWindow(null).ShowDialog();)
-            // Пример простого добавления прямо из кода (без окна):
-
-            try
+            EditProductDialog dialog = new EditProductDialog() 
             {
-                var newProduct = new Products
-                {
-                    Name = "Новый товар",
-                    Price = 1000,
-                    Discount = 0,
-                    Count = 10,
-                    CategoryID = 1, // Укажи существующие ID из БД
-                    ManufacturerID = 1,
-                    DealerID = 1,
-                    Description = "Описание",
-                    Unit = "шт."
-                };
+                Owner = Application.Current.MainWindow,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            dialog.ShowDialog();
 
-                Core.Context.Products.Add(newProduct);
-                Core.Context.SaveChanges();
-
-                _allProducts.Add(newProduct);
-                UpdateProducts();
-                MessageBox.Show("Товар добавлен (тестовый)");
-            }
-            catch (Exception ex)
+            if (dialog.DialogResult == true) 
             {
-                MessageBox.Show("Ошибка: " + ex.Message);
+                MessageBox.Show(Application.Current.MainWindow, "Товар успешно добавлен", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+
+            UpdateProducts();
         }
         private void EditProductBtn_Click(object sender, RoutedEventArgs e)
         {
             if (ProductsListBox.SelectedItem is Products selectedProduct)
             {
-                // Тут должен открываться диалог редактирования с передачей товара
-                // new ProductEditWindow(selectedProduct).ShowDialog();
-
-                // Пример изменения прямо в коде:
-                selectedProduct.Price += 100; // Просто меняем цену для теста
-
-                try
+                EditProductDialog dialog = new EditProductDialog(selectedProduct)
                 {
-                    Core.Context.SaveChanges(); // Сохраняем изменения в БД
-                    UpdateProducts();
-                    MessageBox.Show("Цена изменена на +100 (тестовое изменение)");
-                }
-                catch (Exception ex)
+                    Owner = Application.Current.MainWindow,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                };
+                dialog.ShowDialog();
+
+                if (dialog.DialogResult == true)
                 {
-                    MessageBox.Show("Ошибка: " + ex.Message);
+                    MessageBox.Show(Application.Current.MainWindow, "Товар успешно изменен", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
-            else
-            {
-                MessageBox.Show("Выбери товар для редактирования.", "Внимание");
-            }
+
+            UpdateProducts();
         }
 
         private void PageLoaded(object sender, RoutedEventArgs e)

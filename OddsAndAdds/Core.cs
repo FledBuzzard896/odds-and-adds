@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -9,6 +10,7 @@ namespace OddsAndAdds
 {
     internal class Core
     {
+        private const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         private static bool _isToysMarket = false;
         public static bool isToysMarket
         {
@@ -51,6 +53,24 @@ namespace OddsAndAdds
                 : "name=KipUP02_BicyclesDBEntities";
 
             ContextKIP = new KipUP02_BicyclesDBEntities(connectionName);
+        }
+
+        public static string Generate(int length = 6)
+        {
+            var result = new char[length];
+            var randomBytes = new byte[length];
+
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(randomBytes);
+            }
+
+            for (int i = 0; i < length; i++)
+            {
+                result[i] = Alphabet[randomBytes[i] % Alphabet.Length];
+            }
+
+            return new string(result);
         }
     }
 }
