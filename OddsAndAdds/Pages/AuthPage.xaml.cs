@@ -2,6 +2,7 @@
 using OddsAndAdds.Models;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,14 +32,16 @@ namespace OddsAndAdds.Pages
         {
             Users User = Core.Context.Users.FirstOrDefault(x => x.Login == LoginTBox.Text.Trim());
 
+            Debug.WriteLine($"[ОТЛАДКА] Попытка входа. Логин: {LoginTBox.Text}");
             if (User == null || User.Password != PasswordBox.Password.Trim())
             {
+                Debug.WriteLine("[ОТЛАДКА] Ошибка авторизации: неверный логин или пароль.");
                 MessageBox.Show("Неверный логин или пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             Core.CurrentUser = User;
-
+            Debug.WriteLine($"[ОТЛАДКА] Успешный вход. Роль: {User.RoleID}");
             NavigationService.Navigate(new MarketPage());
         }
 
